@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114915-FB60-hanna-a380708-fibbinary-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
+          "title": "Hanna’s fibbinary parity conjecture for OEIS A380708",
+          "value": "The conjecture determines the parity of every positive-degree coefficient from the binary expansion of its index."
+        },
+        "zh": {
+          "statement": "OEIS A380708 的生成方程为\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\n证明该方程有满足 $A(0)=1$ 的解，并且对每个这样的解和每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当存在斐波那契二进制数 $f$ 使 $n=2f+1$。",
+          "title": "Hanna 关于 OEIS A380708 奇系数下标的斐波那契二进制数猜想",
+          "value": "该猜想用下标的二进制展开刻画了每个正次数项系数的奇偶性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A380708, COMMENTS, first paragraph beginning “Conjecture: for n > 0, a(n) is odd iff”. NAME and FORMULA (1) give the generating equation. EXAMPLE, RELATED SERIES gives the order of operations. OFFSET and AUTHOR give the starting index and the entry credit.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for OEIS A380708. At the cited fixed revision, TrureTuring constructs the normalized integer series, identifies every normalized solution with it, and proves both directions of the fibbinary parity criterion for every positive index.",
+        "revision": "183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
+        "sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b"
+      },
+      "state": "preparing",
+      "target_digest": "c143a19e886e78c9a4c927641a22f54ed8a922f8a20ca749d68d698502aa4941"
+    }
+  }
 }
