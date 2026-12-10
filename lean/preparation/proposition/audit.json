@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree-zero term is fixed to one, respecting the displayed first coefficient and the index-zero offset in OEIS.",
+      "clause": "normalized-series-exists",
+      "conclusion": "The existential conjunct formalizes the well-defined sequence presupposed by OEIS FORMULA (1) and explicitly required in the frozen README.",
+      "definitions": "A solution in the first conjunct satisfies the normalized predicate whose two conditions appear together in Target.lean.",
+      "dependencies": "The target uses the integer formal power series operations from Mathlib. The supplied proof imports the fixed generating_equation.",
+      "hypotheses": "Normalization at the constant coefficient is part of the exhibited solution and requires no analytic convergence assumption.",
+      "nonvacuity": "The fixed generatingSeries satisfies generating_equation at lines 63–72, giving the witness used by Solution.lean.",
+      "quantifiers": "The first conjunct explicitly exhibits at least one integer formal series before the universal parity assertion applies.",
+      "scope_and_credit": "Existence makes the defining equation explicit in the frozen problem. Hanna’s separately labeled conjecture concerns positive-index parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X forces the right-hand constant coefficient to be one, matching a(0) in the entry and the explicit normalization.",
+      "clause": "normalized-integer-series",
+      "conclusion": "The other conjunct gives exactly FORMULA (1), with 1 plus X times the square of the coefficientwise absolute reciprocal.",
+      "definitions": "PowerSeries ℤ models Z[[x]], coeff n A is a(n), X is the series variable, and invOfUnit A 1 is the formal inverse under the stated normalization.",
+      "dependencies": "Mathlib provides X, coeff, constantCoeff and invOfUnit. TrureTuring’s generating_unique uses the same normalized equation in Solution.lean.",
+      "hypotheses": "The conjunct constantCoeff A = 1 supplies the unit constant required to read 1/A(x) as the reciprocal in the integer formal series ring.",
+      "nonvacuity": "The fixed generating_equation gives a normalized solution and generating_unique identifies every normalized solution with it.",
+      "quantifiers": "The normalized predicate is defined on any A in PowerSeries ℤ and the target applies it wherever a solution is mentioned.",
+      "scope_and_credit": "OEIS NAME and FORMULA (1) supply the defining equation. The frozen statement makes the formal ring and constant term explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed reciprocal begins 1 − x − x² and its absolute series begins 1 + x + x², illustrating that negative coefficients change sign before the product.",
+      "clause": "coefficientwise-absolute-value",
+      "conclusion": "The square in the generating equation acts on the series returned by absSeries, so the order is reciprocal, coefficientwise absolute value, then formal squaring.",
+      "definitions": "The local absSeries builds the series with nth coefficient |coeff n A|, matching the coefficientwise operation in the EXAMPLE.",
+      "dependencies": "Mathlib’s mk and coeff express the construction. Solution.lean unfolds the local and fixed upstream absSeries definitions in the equation and uniqueness calls.",
+      "hypotheses": "When used in the defining equation, the input to absSeries is invOfUnit A 1 for a series whose constant coefficient is one.",
+      "nonvacuity": "The EXAMPLE lists both the absolute reciprocal and the series obtained by squaring it. The supplied proof exhibits the normalized input series.",
+      "quantifiers": "The function passed to mk applies the integer absolute value separately at every natural coefficient index, including zero.",
+      "scope_and_credit": "Hanna’s EXAMPLE, RELATED SERIES, lines 275–289, specifies the operation behind FORMULA (1). The target formalizes that operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has no adjacent one bits, so f = 0 is admitted and yields the first eligible positive index n = 1.",
+      "clause": "fibbinary-definition",
+      "conclusion": "The target’s zero-AND predicate selects exactly the nonnegative fibbinary values used for A003714(k) in the COMMENTS.",
+      "definitions": "A one in the bitwise AND with the one-place right shift occurs exactly where two consecutive bits of f are both one.",
+      "dependencies": "Mathlib supplies the natural-number bitwise operations. The fixed archive records the same upstream Fibbinary predicate imported by hanna_conjecture.",
+      "hypotheses": "The only restriction on the witness f in addition to n = 2f + 1 is membership in the fibbinary set.",
+      "nonvacuity": "The source gives a(1) = 1, and the witness f = 0 satisfies the displayed predicate at index 1.",
+      "quantifiers": "The conclusion quantifies existentially over f : ℕ, the nonnegative values enumerated by A003714 at indices k ≥ 0.",
+      "scope_and_credit": "The definition unpacks A003714 in Hanna’s conjecture. The origin of the parity conjecture is credited to Hanna’s A380708 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is excluded as in COMMENTS, although a(0) = 1. At n = 1 the witness is f = 0. Positive even indices cannot have the required shape.",
+      "clause": "positive-index-parity-iff",
+      "conclusion": "The biconditional proves both odd coefficient implies fibbinary representation and fibbinary representation implies odd coefficient.",
+      "definitions": "Odd is applied to the integer coefficient coeff n A, and the witness f is constrained by the fibbinary bit predicate.",
+      "dependencies": "Solution.lean uses generating_unique to rewrite arbitrary A to mk a, coeff_mk to identify the coefficient and hanna_conjecture to supply the entire biconditional.",
+      "hypotheses": "The sole assumptions on A and n are the normalized generating equation and positive index. The target adds no congruence-class or size restriction.",
+      "nonvacuity": "The existential conjunct supplies a series and OEIS lists a(1) = 1 and a(2) = 2, illustrating the two outcomes at positive indices.",
+      "quantifiers": "For each normalized solution A and each natural index n with 0 < n, the right side asks for a natural witness f.",
+      "scope_and_credit": "This is Hanna’s COMMENTS paragraph 1 at archived HTML line 200. TrureTuring proves the same parity assertion at the fixed revision. The ratio question in paragraph 2 has its own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "690059896e4adc8234e8281f520833682f3d6f8f393dfd0bf12d07e1f4155b57",
+  "repository": "lean4human/L4H-20261210-114915-FB60-hanna-a380708-fibbinary-parity",
+  "reviewer_operation": "site-review-e6Jh6QDpHeKsKG-C-Heu4reh1kQMwlU4NATtjwQHk2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions cover the defining equation and all parts of the first COMMENTS conjecture at A380708, including the formal reciprocal, coefficientwise absolute value before squaring, the full positive-index quantifier and both directions of the parity test. Existence makes the source’s defined series explicit, and the fixed generating_unique declaration shows the for-all-solutions wording refers to that same series. The distinct period-four ratio claim at COMMENTS paragraph 2 has separate coordinates and a separate proof gap.",
+  "source_digest": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b",
+  "target_id": "proposition"
+}
