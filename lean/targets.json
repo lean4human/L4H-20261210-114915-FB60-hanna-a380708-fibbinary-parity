@@ -24,6 +24,30 @@
           "value": "该猜想用下标的二进制展开刻画了每个正次数项系数的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "The source starts at index zero, where a(0) = 1 normalizes A. Parity applies starting at n = 1, for which f = 0 is allowed.",
+        "correspondence": {
+          "conclusion": "The target requires existence of a normalized solution and gives an iff between oddness of coeff n A and the existence of a fibbinary half-index witness.",
+          "correspondence": "The normalized equation is identical in the README and Target.lean, and the registered generating_unique declaration identifies its solutions with the series of the OEIS conjecture.",
+          "definitions": "FORMULA (1) and RELATED SERIES define the coefficient sequence by the squared coefficientwise absolute formal reciprocal. A003714 enumerates nonnegative integers with no adjacent one bits.",
+          "hypotheses": "The frozen statement uses a normalized integer formal solution and quantifies over n > 0. The constant term 1 agrees with FORMULA (1) and the coefficient list.",
+          "reviewer": "site-review-e6Jh6QDpHeKsKG-C-Heu4reh1kQMwlU4NATtjwQHk2I",
+          "scope": "The target covers the parity conjecture in COMMENTS paragraph 1. The ratio-limit assertion in paragraph 2 is an independent question.",
+          "source_statement": "OEIS A380708 COMMENTS paragraph 1 asks whether a(n) is odd exactly at positive indices n = 2*A003714(k) + 1 with k ≥ 0."
+        },
+        "dependencies": "The target uses Mathlib formal series and natural bit operations. The proof citation uses the fixed generating_equation, generating_unique and hanna_conjecture declarations.",
+        "domains": "A lies in the formal power series ring over the integers, n lies in the positive naturals, and the witness f is a nonnegative integer.",
+        "evidence": {
+          "audit_sha256": "f38ff2298cb1f539f8e93a2ee47881ad3d00bb30063f7db4ff538f875a6cca8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "690059896e4adc8234e8281f520833682f3d6f8f393dfd0bf12d07e1f4155b57"
+        },
+        "nonvacuity": "The first conjunct requires a solution, and the fixed generating_equation supplies one. The n = 1 coefficient and f = 0 illustrate the positive-index case.",
+        "preparer": "site-publication-183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
+        "reviewer": "site-review-e6Jh6QDpHeKsKG-C-Heu4reh1kQMwlU4NATtjwQHk2I",
+        "source_sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b",
+        "target_digest": "c143a19e886e78c9a4c927641a22f54ed8a922f8a20ca749d68d698502aa4941"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
         "sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c143a19e886e78c9a4c927641a22f54ed8a922f8a20ca749d68d698502aa4941"
     }
   }

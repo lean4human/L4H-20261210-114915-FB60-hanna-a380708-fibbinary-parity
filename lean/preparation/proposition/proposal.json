@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that this equation has a solution with $A(0)=1$",
+      "id": "normalized-series-exists",
+      "lean_fragment": "(∃ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use formal power series $A(x)=\\sum_{n\\ge 0} a(n)x^n$ in $\\mathbb{Z}[[x]]$ with $A(0)=1$.",
+      "id": "normalized-integer-series",
+      "lean_fragment": "constantCoeff A = 1 ∧ A = 1 + X * (HannaA380708.absSeries (invOfUnit A 1)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reciprocal $A(x)^{-1}$ is a formal power series, and $\\operatorname{Abs}$ takes the absolute value of each coefficient of that reciprocal before the resulting series is squared.",
+      "id": "coefficientwise-absolute-value",
+      "lean_fragment": "mk (fun n => |coeff n A|)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fibbinary integer is a nonnegative integer whose binary expansion has no adjacent ones. These are exactly the values $A003714(k)$ for $k\\ge 0$, including $0$.",
+      "id": "fibbinary-definition",
+      "lean_fragment": "f &&& (f >>> 1) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
+      "id": "positive-index-parity-iff",
+      "lean_fragment": "∀ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A →\n      ∀ n : ℕ, 0 < n →\n        Odd (coeff n A) ↔ ∃ f : ℕ, HannaA380708.Fibbinary f ∧ n = 2 * f + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
+  "reading": {
+    "en": {
+      "contribution": "The target makes existence of the normalized integer series explicit and states the full parity criterion in both directions for every positive index.",
+      "credit": "Paul D. Hanna is credited in the OEIS A380708 AUTHOR field dated February 8, 2025. The fixed TrureTuring declaration supplies the later formal solution.",
+      "motivation": "The generating equation is nonlinear, yet the conjecture determines odd coefficients using only adjacency of binary digits in the index witness.",
+      "statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
+      "title": "Hanna’s fibbinary parity conjecture for OEIS A380708"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确要求归一化整系数级数存在，并对所有满足方程的级数及其每个正下标给出完整的双向奇偶性刻画。",
+      "credit": "OEIS A380708 的 AUTHOR 栏署名 Paul D. Hanna，日期为 2025 年 2 月 8 日。固定版本的 TrureTuring 声明提供后续形式化解答。",
+      "motivation": "生成方程涉及求逆、逐系数取绝对值和平方，猜想却只需检查下标见证的二进制展开是否有相邻的 1。",
+      "statement": "OEIS A380708 的生成方程为\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\n证明该方程有满足 $A(0)=1$ 的解，并且对每个这样的解和每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当存在斐波那契二进制数 $f$ 使 $n=2f+1$。",
+      "title": "Hanna 关于 OEIS A380708 奇系数下标的斐波那契二进制数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114915-FB60-hanna-a380708-fibbinary-parity",
+  "review_scope": {
+    "boundary_cases": "The source starts at index zero, where a(0) = 1 normalizes A. Parity applies starting at n = 1, for which f = 0 is allowed.",
+    "correspondence": {
+      "conclusion": "The target requires existence of a normalized solution and gives an iff between oddness of coeff n A and the existence of a fibbinary half-index witness.",
+      "correspondence": "The normalized equation is identical in the README and Target.lean, and the registered generating_unique declaration identifies its solutions with the series of the OEIS conjecture.",
+      "definitions": "FORMULA (1) and RELATED SERIES define the coefficient sequence by the squared coefficientwise absolute formal reciprocal. A003714 enumerates nonnegative integers with no adjacent one bits.",
+      "hypotheses": "The frozen statement uses a normalized integer formal solution and quantifies over n > 0. The constant term 1 agrees with FORMULA (1) and the coefficient list.",
+      "reviewer": "site-review-e6Jh6QDpHeKsKG-C-Heu4reh1kQMwlU4NATtjwQHk2I",
+      "scope": "The target covers the parity conjecture in COMMENTS paragraph 1. The ratio-limit assertion in paragraph 2 is an independent question.",
+      "source_statement": "OEIS A380708 COMMENTS paragraph 1 asks whether a(n) is odd exactly at positive indices n = 2*A003714(k) + 1 with k ≥ 0."
+    },
+    "dependencies": "The target uses Mathlib formal series and natural bit operations. The proof citation uses the fixed generating_equation, generating_unique and hanna_conjecture declarations.",
+    "domains": "A lies in the formal power series ring over the integers, n lies in the positive naturals, and the witness f is a nonnegative integer.",
+    "nonvacuity": "The first conjunct requires a solution, and the fixed generating_equation supplies one. The n = 1 coefficient and f = 0 illustrate the positive-index case.",
+    "preparer": "site-publication-183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
+    "reviewer": "site-review-e6Jh6QDpHeKsKG-C-Heu4reh1kQMwlU4NATtjwQHk2I",
+    "source_sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b",
+    "target_digest": "c143a19e886e78c9a4c927641a22f54ed8a922f8a20ca749d68d698502aa4941"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A380708, COMMENTS, first paragraph beginning “Conjecture: for n > 0, a(n) is odd iff”. NAME and FORMULA (1) give the generating equation. EXAMPLE, RELATED SERIES gives the order of operations. OFFSET and AUTHOR give the starting index and the entry credit.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for OEIS A380708. At the cited fixed revision, TrureTuring constructs the normalized integer series, identifies every normalized solution with it, and proves both directions of the fibbinary parity criterion for every positive index.",
+    "revision": "183662ebdae194d3e5b9cbcd12ee5b10b7df946e",
+    "sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b"
+  },
+  "source_digest": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b",
+  "sources": {
+    "README.md": {
+      "sha256": "64de515d0ce898306c4bd4b5d94bd3ee78fe71ae079d55e37da26ade5586a22b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- Absolute value applied to each coefficient of an integer power series. -/\nnoncomputable def HannaA380708.absSeries (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  mk (fun n => |coeff n A|)\n\n/-- The normalized generating equation of OEIS A380708. -/\ndef HannaA380708.IsGeneratingSeries (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧ A = 1 + X * (HannaA380708.absSeries (invOfUnit A 1)) ^ 2\n\n/-- A nonnegative integer whose binary expansion has no adjacent ones. -/\ndef HannaA380708.Fibbinary (f : ℕ) : Prop :=\n  f &&& (f >>> 1) = 0\n\n/-- Hanna's conjecture on the odd coefficients of OEIS A380708. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A) ∧\n    ∀ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A →\n      ∀ n : ℕ, 0 < n →\n        Odd (coeff n A) ↔ ∃ f : ℕ, HannaA380708.Fibbinary f ∧ n = 2 * f + 1\n",
+    "state": "preparing",
+    "target_digest": "c143a19e886e78c9a4c927641a22f54ed8a922f8a20ca749d68d698502aa4941"
+  },
+  "target_id": "proposition"
+}
